@@ -61,9 +61,12 @@ class EnsembleDetector:
         self.weights = []
 
         for path in model_paths:
-            if path.lower().endswith(".pt") and os.path.isfile(path):
-                self.models.append(YOLO(path))
-                self.model_paths.append(path)
+            if not path.lower().endswith(".pt"):
+                raise ValueError(f"Expected a .pt model file, got: {path}")
+            if not os.path.isfile(path):
+                raise FileNotFoundError(f"Model file not found: {path}")
+            self.models.append(YOLO(path))
+            self.model_paths.append(path)
         if not self.models:
             raise ValueError(f"No valid .pt model files found in: {model_paths}")
 
@@ -109,7 +112,7 @@ class EnsembleDetector:
             return self._suppress_cross_class(out)
 
         preds = []
-        for model, w in zip(self.models, self.weights):
+        for m_idx, (model, w) in enumerate(zip(self.models, self.weights)):
             res = model(img, conf=self.conf_thresh, verbose=False)[0]
             if res.boxes is not None and len(res.boxes) > 0:
                 for *box, conf, cls in res.boxes.data.cpu().numpy():
@@ -118,6 +121,7 @@ class EnsembleDetector:
                         "confidence": float(conf),
                         "class": int(cls),
                         "weight": w,
+                        "model_idx": m_idx,
                     })
         return self._merge(preds)
 
@@ -133,6 +137,7 @@ class EnsembleDetector:
             if used[i]:
                 continue
             group = [p]
+            seen_models = {p["model_idx"]} if "model_idx" in p else set()
             used[i] = True
             for j in range(i + 1, len(preds)):
                 if (
@@ -140,8 +145,12 @@ class EnsembleDetector:
                     and preds[j]["class"] == p["class"]
                     and self._iou(p["bbox"], preds[j]["bbox"]) > self.iou_thresh
                 ):
-                    group.append(preds[j])
                     used[j] = True
+                    m_idx = preds[j].get("model_idx")
+                    if m_idx is None or m_idx not in seen_models:
+                        group.append(preds[j])
+                        if m_idx is not None:
+                            seen_models.add(m_idx)
             # Keep a box only when models holding at least `min_vote` of the
             # ensemble weight agree on it; one-model outliers are dropped.
             total_w = sum(d["weight"] for d in group)
@@ -199,7 +208,9 @@ def process_images(args):
     )
 
     pv_det = None
-    if args.pv_model and os.path.isfile(args.pv_model):
+    if args.pv_model:
+        if not os.path.isfile(args.pv_model):
+            raise FileNotFoundError(f"Stage-2 pollen/varroa model not found: {args.pv_model}")
         pv_det = EnsembleDetector(model_paths=[args.pv_model], conf_threshold=args.pv_conf, iou_threshold=0.25)
         print(f"[INFO] Stage-2 Pollen/Varroa crop model loaded: {args.pv_model}")
 

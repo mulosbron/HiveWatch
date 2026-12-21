@@ -1,8 +1,9 @@
 """Plot training and validation losses and epoch-wise F1 score from YOLO logs.
 
-Reads `CONFIG["csv_path"]` (`results.csv`) and writes `box_loss.png`,
-`class_loss.png`, `dfl_loss.png`, and `f1_score.png` into
-`<run_folder>_loss_f1/` in the current working directory.
+Reads a run's `results.csv` (from `--csv` or auto-discovered under
+`03_model_training/runs/detect/`) and writes `box_loss.png`, `class_loss.png`,
+`dfl_loss.png`, and `f1_score.png` into `04_model_evaluation/<run_folder>_loss_f1/`
+(or `--output` when provided).
 """
 
 import argparse

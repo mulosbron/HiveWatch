@@ -332,6 +332,7 @@ def evaluate_models(models, sample_images):
             'false_positives': 0,
             'false_negatives': 0,
             'correct_class': 0,
+            'num_images': 0,
             'processing_time': 0,
             'y_true': [],
             'y_pred': [],
@@ -351,6 +352,7 @@ def evaluate_models(models, sample_images):
                 print(f"[ERROR] Could not read image {img_path}")
                 continue
 
+            metrics['num_images'] += 1
             img_height, img_width = img.shape[:2]
 
             label_path = get_label_path(img_path)
@@ -370,6 +372,7 @@ def evaluate_models(models, sample_images):
                     cls = boxes[j].cls[0].cpu().numpy()
                     predictions.append([*box, cls, conf])
 
+            sample_debug = None
             if CONFIG["debug"] and i < CONFIG["debug_sample_size"]:
                 sample_debug = {
                     'image_path': img_path,
@@ -384,8 +387,8 @@ def evaluate_models(models, sample_images):
                     predictions, ground_truth, CONFIG["iou_threshold"], img_width, img_height
                 )
 
-                if CONFIG["debug"] and i < CONFIG["debug_sample_size"] and debug_matches is not None:
-                    model_debug['samples'][i]['debug_matches'] = debug_matches
+                if sample_debug is not None and debug_matches is not None:
+                    sample_debug['debug_matches'] = debug_matches
 
                 metrics['true_positives'] += len(matches)
                 metrics['false_positives'] += len(predictions) - len(matches)

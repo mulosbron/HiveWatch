@@ -77,7 +77,8 @@ def prepare_yolo_split(data_dir: str, seed: int = 42, force_resplit: bool = Fals
         "test": all_images[n_train + n_val:],
     }
 
-    existing_total = sum(len(os.listdir(os.path.join(output_dir, s, "images"))) for s in splits)
+    existing_counts = {s: len(os.listdir(os.path.join(output_dir, s, "images"))) for s in splits}
+    existing_total = sum(existing_counts.values())
     if existing_total == 0:
         for split, files in split_map.items():
             for img_name in tqdm(files, desc=f"[SPLIT] {split}"):
@@ -90,6 +91,12 @@ def prepare_yolo_split(data_dir: str, seed: int = 42, force_resplit: bool = Fals
                 if os.path.isfile(src_lbl):
                     shutil.copy2(src_lbl, os.path.join(output_dir, split, "labels", lbl_name))
     else:
+        empty_expected = [s for s in splits if len(split_map[s]) > 0 and existing_counts[s] == 0]
+        if empty_expected:
+            raise RuntimeError(
+                f"Incomplete split detected in {output_dir} (empty splits: {empty_expected}). "
+                "Re-run with --resplit to rebuild cleanly."
+            )
         print(f"[INFO] Reusing existing split in {output_dir} ({existing_total} images). Pass --resplit to rebuild.")
 
     dataset_yaml = {

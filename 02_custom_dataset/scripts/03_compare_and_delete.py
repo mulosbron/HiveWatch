@@ -46,6 +46,7 @@ def delete_mismatched_files(images_dir, labels_dir, image_extensions):
     try:
         image_filenames = get_filenames_without_extension(images_dir, image_extensions)
         label_filenames = get_filenames_without_extension(labels_dir, [CONFIG["label_extension"]])
+        label_filenames.discard("classes")
         files_to_delete = label_filenames - image_filenames
 
         print(f"[INFO] Total images found: {len(image_filenames)} in directory: {images_dir}")

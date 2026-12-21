@@ -58,6 +58,9 @@ def process_video(model, pv_model, video_path, output_dir, args):
     out_video_path = os.path.join(output_dir, f"tracked_{stem}.mp4")
     fourcc = cv2.VideoWriter_fourcc(*"mp4v")
     writer = cv2.VideoWriter(out_video_path, fourcc, fps, (width, height))
+    if not writer.isOpened():
+        cap.release()
+        raise RuntimeError(f"Cannot open video writer: {out_video_path}")
 
     bee_id = next((idx for idx, name in model.names.items() if name.lower() == "bee"), None)
     wasp_id = next((idx for idx, name in model.names.items() if name.lower() == "wasp"), None)
@@ -155,9 +158,11 @@ def process_video(model, pv_model, video_path, output_dir, args):
                                     if cname == "varroa":
                                         varroa_hits += 1
                                         pcol = (0, 0, 255)
-                                    else:
+                                    elif cname == "pollen":
                                         pollen_hits += 1
                                         pcol = (255, 140, 0)
+                                    else:
+                                        pcol = (200, 200, 0)
                                     cv2.rectangle(annotated, (x1 + px1, y1 + py1), (x1 + px2, y1 + py2), pcol, 2)
                                     draw_tag(annotated, x1 + px1, y1 + py1, f"{cname} {pconf:.2f}", pcol)
 
@@ -243,7 +248,9 @@ def main():
     model = YOLO(model_path)
 
     pv_model = None
-    if args.pv_model and os.path.isfile(args.pv_model):
+    if args.pv_model:
+        if not os.path.isfile(args.pv_model):
+            raise FileNotFoundError(f"Stage-2 pollen/varroa model not found: {args.pv_model}")
         pv_model = YOLO(args.pv_model)
         print(f"[INFO] Loaded Stage-2 PV model: {args.pv_model}")
 
