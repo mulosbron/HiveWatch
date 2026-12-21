@@ -1,0 +1,286 @@
+# Model Comparison Debug Information
+
+## pollen_varroa_model_50_320_pre
+
+### Sample 1: 183ee515c2d9361307353d21823dedfc.jpeg
+  Image size: (75, 150)
+  Ground truth boxes: 2
+    GT 1: Class 0, Box: [0.0533, 0.5533, 0.3200, 0.7400]
+    GT 2: Class 0, Box: [0.7200, 0.3933, 0.9867, 0.5600]
+  Predictions: 2
+    Pred 1: Class 0, Conf: 0.7405, Box: [3.7054, 83.4494, 24.5705, 110.9981]
+    Pred 2: Class 0, Conf: 0.6815, Box: [59.3807, 62.9911, 74.6683, 86.2594]
+
+  Matching details:
+    Prediction 1:
+      Class: 0, Conf: 0.7405
+      Box: [3.7054, 83.4494, 24.5705, 110.9981]
+      Best IoU: 0.9437, Matched: True
+      All IoUs: 2
+        GT 0: Class 0, IoU: 0.9437
+        GT 1: Class 0, IoU: 0.0000
+    Prediction 2:
+      Class: 0, Conf: 0.6815
+      Box: [59.3807, 62.9911, 74.6683, 86.2594]
+      Best IoU: 0.5599, Matched: True
+      All IoUs: 1
+        GT 1: Class 0, IoU: 0.5599
+
+### Sample 2: 2d15558cd6f52bf009ce2d0b663387e9.jpg
+  Image size: (640, 640)
+  Ground truth boxes: 2
+    GT 1: Class 0, Box: [0.5766, 0.5844, 0.6156, 0.6734]
+    GT 2: Class 0, Box: [0.3859, 0.5984, 0.4375, 0.6922]
+  Predictions: 2
+    Pred 1: Class 0, Conf: 0.6020, Box: [246.3476, 384.6183, 279.3789, 445.1367]
+    Pred 2: Class 0, Conf: 0.5614, Box: [364.6231, 373.6090, 397.7434, 432.0759]
+
+  Matching details:
+    Prediction 1:
+      Class: 0, Conf: 0.6020
+      Box: [246.3476, 384.6183, 279.3789, 445.1367]
+      Best IoU: 0.9050, Matched: True
+      All IoUs: 2
+        GT 1: Class 0, IoU: 0.9050
+        GT 0: Class 0, IoU: 0.0000
+    Prediction 2:
+      Class: 0, Conf: 0.5614
+      Box: [364.6231, 373.6090, 397.7434, 432.0759]
+      Best IoU: 0.7359, Matched: True
+      All IoUs: 1
+        GT 0: Class 0, IoU: 0.7359
+
+### Sample 3: 0b087e03e4da596373627deb1a571b47.jpg
+  Image size: (640, 640)
+  Ground truth boxes: 2
+    GT 1: Class 1, Box: [0.1812, 0.4367, 0.2172, 0.4805]
+    GT 2: Class 1, Box: [0.8023, 0.1422, 0.8430, 0.2000]
+  Predictions: 0
+
+### Sample 4: e6a869ec0f3bb817c67b78462f51572a.jpeg
+  Image size: (75, 150)
+  Ground truth boxes: 2
+    GT 1: Class 0, Box: [0.1333, 0.3267, 0.3067, 0.4800]
+    GT 2: Class 0, Box: [0.6667, 0.3467, 0.8933, 0.4933]
+  Predictions: 2
+    Pred 1: Class 0, Conf: 0.5734, Box: [54.2702, 50.6879, 67.4735, 70.4662]
+    Pred 2: Class 0, Conf: 0.5366, Box: [6.3470, 49.2458, 21.9635, 71.3985]
+
+  Matching details:
+    Prediction 1:
+      Class: 0, Conf: 0.5734
+      Box: [54.2702, 50.6879, 67.4735, 70.4662]
+      Best IoU: 0.5876, Matched: True
+      All IoUs: 2
+        GT 1: Class 0, IoU: 0.5876
+        GT 0: Class 0, IoU: 0.0000
+    Prediction 2:
+      Class: 0, Conf: 0.5366
+      Box: [6.3470, 49.2458, 21.9635, 71.3985]
+      Best IoU: 0.6976, Matched: True
+      All IoUs: 1
+        GT 0: Class 0, IoU: 0.6976
+
+### Sample 5: 6b66b8df0b7a71b35fd8b2b2416dcf29.jpg
+  Image size: (640, 640)
+  Ground truth boxes: 5
+    GT 1: Class 1, Box: [0.2852, 0.5781, 0.3477, 0.6375]
+    GT 2: Class 1, Box: [0.8484, 0.7453, 0.9250, 0.8234]
+    GT 3: Class 1, Box: [0.6078, 0.7867, 0.6828, 0.8570]
+    GT 4: Class 1, Box: [0.6852, 0.0969, 0.7523, 0.1625]
+    GT 5: Class 1, Box: [0.0953, 0.0000, 0.1453, 0.0641]
+  Predictions: 0
+
+## pollen_varroa_model_50_448_pre
+
+### Sample 1: 183ee515c2d9361307353d21823dedfc.jpeg
+  Image size: (75, 150)
+  Ground truth boxes: 2
+    GT 1: Class 0, Box: [0.0533, 0.5533, 0.3200, 0.7400]
+    GT 2: Class 0, Box: [0.7200, 0.3933, 0.9867, 0.5600]
+  Predictions: 2
+    Pred 1: Class 0, Conf: 0.7364, Box: [4.5551, 83.3957, 24.4094, 110.9025]
+    Pred 2: Class 0, Conf: 0.6121, Box: [57.8976, 61.2696, 74.7491, 86.4633]
+
+  Matching details:
+    Prediction 1:
+      Class: 0, Conf: 0.7364
+      Box: [4.5551, 83.3957, 24.4094, 110.9025]
+      Best IoU: 0.9363, Matched: True
+      All IoUs: 2
+        GT 0: Class 0, IoU: 0.9363
+        GT 1: Class 0, IoU: 0.0000
+    Prediction 2:
+      Class: 0, Conf: 0.6121
+      Box: [57.8976, 61.2696, 74.7491, 86.4633]
+      Best IoU: 0.6553, Matched: True
+      All IoUs: 1
+        GT 1: Class 0, IoU: 0.6553
+
+### Sample 2: 2d15558cd6f52bf009ce2d0b663387e9.jpg
+  Image size: (640, 640)
+  Ground truth boxes: 2
+    GT 1: Class 0, Box: [0.5766, 0.5844, 0.6156, 0.6734]
+    GT 2: Class 0, Box: [0.3859, 0.5984, 0.4375, 0.6922]
+  Predictions: 1
+    Pred 1: Class 0, Conf: 0.5019, Box: [366.1701, 372.4926, 399.4078, 433.2703]
+
+  Matching details:
+    Prediction 1:
+      Class: 0, Conf: 0.5019
+      Box: [366.1701, 372.4926, 399.4078, 433.2703]
+      Best IoU: 0.7054, Matched: True
+      All IoUs: 2
+        GT 0: Class 0, IoU: 0.7054
+        GT 1: Class 0, IoU: 0.0000
+
+### Sample 3: 0b087e03e4da596373627deb1a571b47.jpg
+  Image size: (640, 640)
+  Ground truth boxes: 2
+    GT 1: Class 1, Box: [0.1812, 0.4367, 0.2172, 0.4805]
+    GT 2: Class 1, Box: [0.8023, 0.1422, 0.8430, 0.2000]
+  Predictions: 0
+
+### Sample 4: e6a869ec0f3bb817c67b78462f51572a.jpeg
+  Image size: (75, 150)
+  Ground truth boxes: 2
+    GT 1: Class 0, Box: [0.1333, 0.3267, 0.3067, 0.4800]
+    GT 2: Class 0, Box: [0.6667, 0.3467, 0.8933, 0.4933]
+  Predictions: 1
+    Pred 1: Class 0, Conf: 0.5403, Box: [7.3763, 49.8385, 22.3171, 72.1234]
+
+  Matching details:
+    Prediction 1:
+      Class: 0, Conf: 0.5403
+      Box: [7.3763, 49.8385, 22.3171, 72.1234]
+      Best IoU: 0.7604, Matched: True
+      All IoUs: 2
+        GT 0: Class 0, IoU: 0.7604
+        GT 1: Class 0, IoU: 0.0000
+
+### Sample 5: 6b66b8df0b7a71b35fd8b2b2416dcf29.jpg
+  Image size: (640, 640)
+  Ground truth boxes: 5
+    GT 1: Class 1, Box: [0.2852, 0.5781, 0.3477, 0.6375]
+    GT 2: Class 1, Box: [0.8484, 0.7453, 0.9250, 0.8234]
+    GT 3: Class 1, Box: [0.6078, 0.7867, 0.6828, 0.8570]
+    GT 4: Class 1, Box: [0.6852, 0.0969, 0.7523, 0.1625]
+    GT 5: Class 1, Box: [0.0953, 0.0000, 0.1453, 0.0641]
+  Predictions: 3
+    Pred 1: Class 1, Conf: 0.7057, Box: [550.9352, 485.2831, 587.8661, 515.7843]
+    Pred 2: Class 1, Conf: 0.7005, Box: [444.3918, 65.2604, 481.7961, 95.7800]
+    Pred 3: Class 1, Conf: 0.6050, Box: [396.3695, 507.8314, 434.5182, 540.2397]
+
+  Matching details:
+    Prediction 1:
+      Class: 1, Conf: 0.7057
+      Box: [550.9352, 485.2831, 587.8661, 515.7843]
+      Best IoU: 0.4598, Matched: True
+      All IoUs: 5
+        GT 1: Class 1, IoU: 0.4598
+        GT 0: Class 1, IoU: 0.0000
+        GT 2: Class 1, IoU: 0.0000
+        GT 3: Class 1, IoU: 0.0000
+        GT 4: Class 1, IoU: 0.0000
+    Prediction 2:
+      Class: 1, Conf: 0.7005
+      Box: [444.3918, 65.2604, 481.7961, 95.7800]
+      Best IoU: 0.6240, Matched: True
+      All IoUs: 4
+        GT 3: Class 1, IoU: 0.6240
+        GT 0: Class 1, IoU: 0.0000
+        GT 2: Class 1, IoU: 0.0000
+        GT 4: Class 1, IoU: 0.0000
+    Prediction 3:
+      Class: 1, Conf: 0.6050
+      Box: [396.3695, 507.8314, 434.5182, 540.2397]
+      Best IoU: 0.5724, Matched: True
+      All IoUs: 3
+        GT 2: Class 1, IoU: 0.5724
+        GT 0: Class 1, IoU: 0.0000
+        GT 4: Class 1, IoU: 0.0000
+
+## pollen_varroa_model_50_640_pre
+
+### Sample 1: 183ee515c2d9361307353d21823dedfc.jpeg
+  Image size: (75, 150)
+  Ground truth boxes: 2
+    GT 1: Class 0, Box: [0.0533, 0.5533, 0.3200, 0.7400]
+    GT 2: Class 0, Box: [0.7200, 0.3933, 0.9867, 0.5600]
+  Predictions: 2
+    Pred 1: Class 0, Conf: 0.6867, Box: [5.4393, 84.3819, 23.4505, 110.8618]
+    Pred 2: Class 0, Conf: 0.6444, Box: [57.8774, 61.6886, 75.0000, 86.1821]
+
+  Matching details:
+    Prediction 1:
+      Class: 0, Conf: 0.6867
+      Box: [5.4393, 84.3819, 23.4505, 110.8618]
+      Best IoU: 0.8517, Matched: True
+      All IoUs: 2
+        GT 0: Class 0, IoU: 0.8517
+        GT 1: Class 0, IoU: 0.0000
+    Prediction 2:
+      Class: 0, Conf: 0.6444
+      Box: [57.8774, 61.6886, 75.0000, 86.1821]
+      Best IoU: 0.6427, Matched: True
+      All IoUs: 1
+        GT 1: Class 0, IoU: 0.6427
+
+### Sample 2: 2d15558cd6f52bf009ce2d0b663387e9.jpg
+  Image size: (640, 640)
+  Ground truth boxes: 2
+    GT 1: Class 0, Box: [0.5766, 0.5844, 0.6156, 0.6734]
+    GT 2: Class 0, Box: [0.3859, 0.5984, 0.4375, 0.6922]
+  Predictions: 1
+    Pred 1: Class 0, Conf: 0.5690, Box: [247.2248, 383.9144, 281.5147, 446.0242]
+
+  Matching details:
+    Prediction 1:
+      Class: 0, Conf: 0.5690
+      Box: [247.2248, 383.9144, 281.5147, 446.0242]
+      Best IoU: 0.8911, Matched: True
+      All IoUs: 2
+        GT 1: Class 0, IoU: 0.8911
+        GT 0: Class 0, IoU: 0.0000
+
+### Sample 3: 0b087e03e4da596373627deb1a571b47.jpg
+  Image size: (640, 640)
+  Ground truth boxes: 2
+    GT 1: Class 1, Box: [0.1812, 0.4367, 0.2172, 0.4805]
+    GT 2: Class 1, Box: [0.8023, 0.1422, 0.8430, 0.2000]
+  Predictions: 0
+
+### Sample 4: e6a869ec0f3bb817c67b78462f51572a.jpeg
+  Image size: (75, 150)
+  Ground truth boxes: 2
+    GT 1: Class 0, Box: [0.1333, 0.3267, 0.3067, 0.4800]
+    GT 2: Class 0, Box: [0.6667, 0.3467, 0.8933, 0.4933]
+  Predictions: 2
+    Pred 1: Class 0, Conf: 0.5672, Box: [6.5897, 48.9766, 22.3879, 71.9242]
+    Pred 2: Class 0, Conf: 0.4681, Box: [56.5374, 51.7071, 67.2072, 67.4193]
+
+  Matching details:
+    Prediction 1:
+      Class: 0, Conf: 0.5672
+      Box: [6.5897, 48.9766, 22.3879, 71.9242]
+      Best IoU: 0.7522, Matched: True
+      All IoUs: 2
+        GT 0: Class 0, IoU: 0.7522
+        GT 1: Class 0, IoU: 0.0000
+    Prediction 2:
+      Class: 0, Conf: 0.4681
+      Box: [56.5374, 51.7071, 67.2072, 67.4193]
+      Best IoU: 0.4242, Matched: True
+      All IoUs: 1
+        GT 1: Class 0, IoU: 0.4242
+
+### Sample 5: 6b66b8df0b7a71b35fd8b2b2416dcf29.jpg
+  Image size: (640, 640)
+  Ground truth boxes: 5
+    GT 1: Class 1, Box: [0.2852, 0.5781, 0.3477, 0.6375]
+    GT 2: Class 1, Box: [0.8484, 0.7453, 0.9250, 0.8234]
+    GT 3: Class 1, Box: [0.6078, 0.7867, 0.6828, 0.8570]
+    GT 4: Class 1, Box: [0.6852, 0.0969, 0.7523, 0.1625]
+    GT 5: Class 1, Box: [0.0953, 0.0000, 0.1453, 0.0641]
+  Predictions: 0
+

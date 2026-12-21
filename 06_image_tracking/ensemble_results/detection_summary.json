@@ -1,0 +1,171 @@
+{
+  "mode": "ensemble",
+  "conf": 0.45,
+  "models": [
+    "..\\03_model_training\\runs\\detect\\bee_wasp_model_75_640\\weights\\best.pt",
+    "..\\03_model_training\\runs\\detect\\bee_wasp_model_50_512\\weights\\best.pt",
+    "..\\03_model_training\\runs\\detect\\bee_wasp_model_50_448\\weights\\best.pt"
+  ],
+  "images": [
+    {
+      "file": "-basket-collecting-pollen-nectar-yellow-flower-macro-shot-bee-full-192651746_jpg.rf.076fce34e58a1e57b9b5e893b71d0415.jpg",
+      "counts": {
+        "bee": 1,
+        "wasp": 0,
+        "pollen": 1,
+        "varroa": 0
+      },
+      "ms": 14680.7
+    },
+    {
+      "file": "bee1.jpeg",
+      "counts": {
+        "bee": 36,
+        "wasp": 0,
+        "pollen": 0,
+        "varroa": 0
+      },
+      "ms": 28521.7
+    },
+    {
+      "file": "bee2.jpg",
+      "counts": {
+        "bee": 2,
+        "wasp": 0,
+        "pollen": 0,
+        "varroa": 0
+      },
+      "ms": 3643.1
+    },
+    {
+      "file": "karisik1.webp",
+      "counts": {
+        "bee": 1,
+        "wasp": 1,
+        "pollen": 1,
+        "varroa": 0
+      },
+      "ms": 4735.4
+    },
+    {
+      "file": "karisik2.webp",
+      "counts": {
+        "bee": 1,
+        "wasp": 1,
+        "pollen": 0,
+        "varroa": 0
+      },
+      "ms": 5756.2
+    },
+    {
+      "file": "karisik3.jpg",
+      "counts": {
+        "bee": 1,
+        "wasp": 1,
+        "pollen": 0,
+        "varroa": 0
+      },
+      "ms": 2555.4
+    },
+    {
+      "file": "karisik4.webp",
+      "counts": {
+        "bee": 1,
+        "wasp": 2,
+        "pollen": 0,
+        "varroa": 1
+      },
+      "ms": 4692.3
+    },
+    {
+      "file": "karisik5.jpg",
+      "counts": {
+        "bee": 1,
+        "wasp": 1,
+        "pollen": 0,
+        "varroa": 0
+      },
+      "ms": 2588.0
+    },
+    {
+      "file": "pollen1.jpg",
+      "counts": {
+        "bee": 1,
+        "wasp": 0,
+        "pollen": 0,
+        "varroa": 0
+      },
+      "ms": 3194.2
+    },
+    {
+      "file": "pollen2.jpg",
+      "counts": {
+        "bee": 1,
+        "wasp": 0,
+        "pollen": 1,
+        "varroa": 0
+      },
+      "ms": 2210.7
+    },
+    {
+      "file": "pollen3.webp",
+      "counts": {
+        "bee": 1,
+        "wasp": 0,
+        "pollen": 1,
+        "varroa": 0
+      },
+      "ms": 1914.7
+    },
+    {
+      "file": "varroa1.jpg",
+      "counts": {
+        "bee": 1,
+        "wasp": 0,
+        "pollen": 0,
+        "varroa": 1
+      },
+      "ms": 1183.2
+    },
+    {
+      "file": "varroa2.jpg",
+      "counts": {
+        "bee": 1,
+        "wasp": 0,
+        "pollen": 0,
+        "varroa": 1
+      },
+      "ms": 1024.0
+    },
+    {
+      "file": "varroa3.jpg",
+      "counts": {
+        "bee": 1,
+        "wasp": 0,
+        "pollen": 0,
+        "varroa": 1
+      },
+      "ms": 1403.9
+    },
+    {
+      "file": "wasp1.png",
+      "counts": {
+        "bee": 0,
+        "wasp": 8,
+        "pollen": 0,
+        "varroa": 0
+      },
+      "ms": 1196.0
+    },
+    {
+      "file": "wasp2.jpg",
+      "counts": {
+        "bee": 0,
+        "wasp": 1,
+        "pollen": 0,
+        "varroa": 0
+      },
+      "ms": 941.8
+    }
+  ]
+}

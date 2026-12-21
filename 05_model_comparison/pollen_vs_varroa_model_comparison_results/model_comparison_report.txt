@@ -1,0 +1,118 @@
+# YOLO Model Comparison Report
+
+Date: 2026-12-21 12:48:53
+Number of test samples: 777
+Confidence threshold: 0.45
+IoU threshold for matching: 0.15
+
+## Models Evaluated
+
+1. ..\03_model_training\runs\detect\pollen_varroa_model_50_320_pre\weights\best.pt
+2. ..\03_model_training\runs\detect\pollen_varroa_model_50_448_pre\weights\best.pt
+3. ..\03_model_training\runs\detect\pollen_varroa_model_50_640_pre\weights\best.pt
+
+## Overall Results Summary
+
+| Metric | pollen_varroa_model_50_320_pre | pollen_varroa_model_50_448_pre | pollen_varroa_model_50_640_pre |
+|----------|------------|------------|------------|
+| Detection Precision | 0.8488 | 0.8426 | 0.8033 | 
+| Detection Recall | 0.2411 | 0.2890 | 0.1779 | 
+| Detection F1-Score | 0.3755 | 0.4303 | 0.2913 | 
+| Classification Accuracy | 0.9975 | 0.9958 | 0.9966 | 
+| Class Match Rate | 0.9975 | 0.9958 | 0.9966 | 
+| mAP Score | 0.9979 | 0.9923 | 0.9967 | 
+| Average IoU | 0.7332 | 0.7023 | 0.7399 | 
+| Avg Inference Time (ms) | 75.96 ms | 122.74 ms | 246.51 ms | 
+
+## Detailed Results for pollen_varroa_model_50_320_pre
+
+### Confusion Matrix
+
+```
+                 | Pred Pollen   | Pred Varroa   |
+True Pollen   (0)|           157 |             0 |
+True Varroa   (1)|             1 |           235 |
+```
+
+### Class-specific Metrics
+
+```
+           | Pollen (0) | Varroa (1) |
+Precision  | 0.9937 | 1.0000 |
+Recall     | 1.0000 | 0.9958 |
+F1-Score   | 0.9968 | 0.9979 |
+```
+
+### Detection Counts
+
+- True Positives: 393
+- False Positives: 70
+- False Negatives: 1237
+
+## Detailed Results for pollen_varroa_model_50_448_pre
+
+### Confusion Matrix
+
+```
+                 | Pred Pollen   | Pred Varroa   |
+True Pollen   (0)|           128 |             2 |
+True Varroa   (1)|             0 |           341 |
+```
+
+### Class-specific Metrics
+
+```
+           | Pollen (0) | Varroa (1) |
+Precision  | 1.0000 | 0.9942 |
+Recall     | 0.9846 | 1.0000 |
+F1-Score   | 0.9922 | 0.9971 |
+```
+
+### Detection Counts
+
+- True Positives: 471
+- False Positives: 88
+- False Negatives: 1159
+
+## Detailed Results for pollen_varroa_model_50_640_pre
+
+### Confusion Matrix
+
+```
+                 | Pred Pollen   | Pred Varroa   |
+True Pollen   (0)|           140 |             0 |
+True Varroa   (1)|             1 |           149 |
+```
+
+### Class-specific Metrics
+
+```
+           | Pollen (0) | Varroa (1) |
+Precision  | 0.9929 | 1.0000 |
+Recall     | 1.0000 | 0.9933 |
+F1-Score   | 0.9964 | 0.9967 |
+```
+
+### Detection Counts
+
+- True Positives: 290
+- False Positives: 71
+- False Negatives: 1340
+
+## Conclusion
+
+- Best model for overall detection (F1): pollen_varroa_model_50_448_pre
+- Best model for classification accuracy: pollen_varroa_model_50_320_pre
+- Best model for detection precision (IoU): pollen_varroa_model_50_640_pre
+- Fastest model: pollen_varroa_model_50_320_pre
+
+## Debug Notes
+
+This evaluation was run with DEBUG=True. Check the debug_info.txt file for detailed information.
+Common issues with model evaluation:
+1. Coordinate format mismatch: YOLO uses normalized coordinates, but model may output pixel coordinates
+2. IoU threshold too high: If boxes don't overlap enough, they won't match
+3. Label paths incorrect: Make sure the ground truth label files are correctly paired with images
+4. Class ID mismatch: Ensure that class IDs match between predictions and ground truth
+
+Please refer to the generated visualization files for more detailed comparisons.

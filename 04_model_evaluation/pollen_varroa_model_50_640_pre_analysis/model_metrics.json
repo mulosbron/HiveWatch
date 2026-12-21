@@ -1,0 +1,33 @@
+{
+    "model_name": "best",
+    "date": "2026-12-21",
+    "overall_metrics": {
+        "precision": 0.7575,
+        "recall": 0.18588957055214725,
+        "f1_score": 0.29852216748768473,
+        "mAP": null,
+        "true_positives": 303,
+        "false_positives": 97,
+        "false_negatives": 1327
+    },
+    "class_metrics": {
+        "pollen": {
+            "precision": 0.7163461538461539,
+            "recall": 0.1722543352601156,
+            "f1_score": 0.27772600186393287,
+            "true_positives": 149,
+            "false_positives": 59,
+            "false_negatives": 716,
+            "localization_errors": 7
+        },
+        "varroa": {
+            "precision": 0.8020833333333334,
+            "recall": 0.20130718954248367,
+            "f1_score": 0.3218390804597701,
+            "true_positives": 154,
+            "false_positives": 38,
+            "false_negatives": 611,
+            "localization_errors": 8
+        }
+    }
+}
